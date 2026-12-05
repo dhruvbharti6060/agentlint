@@ -88,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: dhruvbharti6060/agentlint@v1
+      - uses: dhruvbharti6060/agentlint@v1.0.0
         with:
           strict: "false"     # "true" fails on warnings too
           # max-tokens: "4000"
