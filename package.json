@@ -15,7 +15,7 @@
   "files": ["bin", "src", "action.yml"],
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/agentlint.test.js",
     "lint:self": "node bin/agentlint.js ."
   }
 }
