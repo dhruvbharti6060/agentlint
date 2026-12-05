@@ -1,0 +1,29 @@
+name: "agentlint"
+description: "Lint AGENTS.md, CLAUDE.md, .cursorrules and Copilot instructions for broken paths, missing scripts, leaked secrets and drift"
+author: "Dhruv Bharti"
+branding:
+  icon: "check-circle"
+  color: "purple"
+inputs:
+  path:
+    description: "Directory to lint"
+    default: "."
+  strict:
+    description: "Fail on warnings too (true/false)"
+    default: "false"
+  max-tokens:
+    description: "Warn when an instruction file is larger than this many tokens"
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        AL_PATH: ${{ inputs.path }}
+        AL_STRICT: ${{ inputs.strict }}
+        AL_MAX: ${{ inputs.max-tokens }}
+      run: |
+        args=("$AL_PATH" --format github)
+        if [ "$AL_STRICT" = "true" ]; then args+=(--strict); fi
+        if [ -n "$AL_MAX" ]; then args+=(--max-tokens "$AL_MAX"); fi
+        node "$GITHUB_ACTION_PATH/bin/agentlint.js" "${args[@]}"

@@ -1,0 +1,21 @@
+{
+  "name": "agentlint",
+  "version": "1.0.0",
+  "description": "Lint AGENTS.md, CLAUDE.md, .cursorrules and Copilot instructions: catch broken file paths, missing scripts, leaked secrets, bloat and drift before your AI agent does.",
+  "keywords": ["agents-md", "claude-md", "cursorrules", "copilot-instructions", "ai-agents", "claude-code", "cursor", "codex", "linter", "cli", "github-action", "llm"],
+  "license": "MIT",
+  "author": "Dhruv Bharti",
+  "repository": { "type": "git", "url": "git+https://github.com/dhruvbharti6060/agentlint.git" },
+  "homepage": "https://github.com/dhruvbharti6060/agentlint#readme",
+  "bugs": "https://github.com/dhruvbharti6060/agentlint/issues",
+  "type": "module",
+  "bin": { "agentlint": "./bin/agentlint.js" },
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["bin", "src", "action.yml"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint:self": "node bin/agentlint.js ."
+  }
+}
